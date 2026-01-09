@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>User Management</h2>
+        <form class="d-flex" method="GET">
+            <input class="form-control me-2" type="search" name="q" placeholder="Search email..."
+                value="{{ request.args.get('q', '') }}">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Trust Score</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if user.role == 'admin' %}
+                            <span class="badge bg-danger">Admin</span>
+                            {% elif user.role == 'reviewer' %}
+                            <span class="badge bg-warning text-dark">Reviewer</span>
+                            {% else %}
+                            <span class="badge bg-primary">User</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.trust_score }}</td>
+                        <td>
+                            <form action="/admin/user/{{ user.id }}/role" method="POST" class="d-flex gap-1">
+                                <select name="role" class="form-select form-select-sm" style="width: auto;">
+                                    <option value="user" {% if user.role=='user' %}selected{% endif %}>User</option>
+                                    <option value="reviewer" {% if user.role=='reviewer' %}selected{% endif %}>Reviewer
+                                    </option>
+                                    <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4">No users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

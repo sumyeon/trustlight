@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Admin: Report Review</h2>
+        <div>
+            <a href="/admin/reports?status=Reported"
+                class="btn btn-outline-primary {% if current_status == 'Reported' %}active{% endif %}">Reported</a>
+            <a href="/admin/reports?status=Confirmed"
+                class="btn btn-outline-danger {% if current_status == 'Confirmed' %}active{% endif %}">Confirmed</a>
+            <a href="/admin/reports?status=Suspended"
+                class="btn btn-outline-warning {% if current_status == 'Suspended' %}active{% endif %}">Suspended</a>
+            <a href="/admin/reports?status=Deleted"
+                class="btn btn-outline-secondary {% if current_status == 'Deleted' %}active{% endif %}">Deleted</a>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>URL</th>
+                        <th>Reporter</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td><a href="{{ report.url }}" target="_blank">{{ report.url }}</a></td>
+                        <td>
+                            {% if report.reporter_email %}
+                            {{ report.reporter_email }}
+                            {% else %}
+                            <span class="text-muted">Guest (Unknown)</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ report.created_at[:10] }}</td>
+                        <td><span class="badge bg-secondary">{{ report.status }}</span></td>
+                        <td>
+                            <a href="/admin/report/{{ report.id }}" class="btn btn-sm btn-primary">Review</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No reports found with this status.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

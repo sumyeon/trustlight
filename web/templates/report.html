@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+                    <h3 class="card-title mt-2">Report a Suspicious Website</h3>
+                </div>
+                <!-- Flash messages handled in base.html -->
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Website URL</label>
+                        <input type="url" name="url" class="form-control" placeholder="https://example.com" required>
+                        <div class="form-text">Please provide the full URL including http/https.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description of Issue</label>
+                        <textarea name="content" class="form-control" rows="5"
+                            placeholder="Describe why you think this site is malicious..." required></textarea>
+                    </div>
+
+                    {% if session.get('user') %}
+                    <div class="mb-3">
+                        <label class="form-label">Trust Score Assessment (Optional)</label>
+                        <select name="score" class="form-select">
+                            <option value="50">50 - Suspicious (Default)</option>
+                            <option value="10">10 - Definite Scam/Phishing</option>
+                            <option value="30">30 - High Risk</option>
+                            <option value="70">70 - Likely Safe but weird</option>
+                            <option value="90">90 - Safe (False Alarm)</option>
+                        </select>
+                        <div class="form-text">As a registered user, your assessment helps us prioritize.</div>
+                    </div>
+                    {% else %}
+                    <input type="hidden" name="score" value="50">
+                    <div class="alert alert-info py-3 small">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>You are reporting as a guest.</strong><br>
+                                A default score of 50 (Suspicious) will be applied.
+                                Sign in to provide a detailed assessment and custom score.
+                            </div>
+                            <a href="/login" class="btn btn-sm btn-primary ms-3">Login to Assess</a>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-primary">Submit Report</button>
+                    <a href="/dashboard" class="btn btn-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

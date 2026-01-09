@@ -1,0 +1,62 @@
+#trustlight-overlay {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2147483647 !important;
+    /* Max Z-Index */
+    font-family: 'Arial', sans-serif;
+    animation: slideIn 0.5s ease-out;
+}
+
+.trustlight-container {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.trustlight-signal {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.trustlight-text {
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#trustlight-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.5;
+    padding: 0 5px;
+    line-height: 1;
+}
+
+#trustlight-close:hover {
+    opacity: 1;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

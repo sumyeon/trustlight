@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="/admin/reports">Admin Review</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Report #{{ report.id }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">Report Details</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="fw-bold">Target URL:</label>
+                        <p class="lead"><a href="{{ report.url }}" target="_blank">{{ report.url }}</a></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold">Reporter:</label>
+                        <p>
+                            {% if report.reporter_email %}
+                            {{ report.reporter_email }} <small class="text-muted">({{ report.reporter_id }})</small>
+                            {% else %}
+                            <span class="text-muted">Guest (Unknown)</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold">User Complaint / Content:</label>
+                        <div class="p-3 bg-light rounded border">
+                            {{ report.content }}
+                        </div>
+                    </div>
+                    {% if report.note %}
+                    <div class="mb-3">
+                        <label class="fw-bold text-info">Admin Note:</label>
+                        <div class="p-3 bg-info bg-opacity-10 rounded border border-info">
+                            {{ report.note }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Action & Verification</h5>
+                </div>
+                <div class="card-body">
+                    <form action="/admin/report/{{ report.id }}/update" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Set Status</label>
+                            <select name="status" class="form-select" id="statusSelect">
+                                <option value="Reported" {% if report.status=='Reported' %}selected{% endif %}>Reported
+                                    (Pending)</option>
+                                <option value="Confirmed" {% if report.status=='Confirmed' %}selected{% endif %}>
+                                    Confirmed (Malicious)</option>
+                                <option value="Suspended" {% if report.status=='Suspended' %}selected{% endif %}>
+                                    Suspended</option>
+                                <option value="Deleted" {% if report.status=='Deleted' %}selected{% endif %}>Deleted
+                                    (Safe/Invalid)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="scoreDiv">
+                            <label class="form-label">Trust Score (1-100)</label>
+                            <input type="number" name="score" class="form-control" min="0" max="100"
+                                value="{{ report.assessed_score or '' }}" placeholder="1 = Dangerous, 100 = Safe">
+                            <div class="form-text">Required if Confirmed.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Admin Note</label>
+                            <textarea name="note" class="form-control" rows="3"
+                                placeholder="Reason for decision...">{{ report.note or '' }}</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Update Report</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
